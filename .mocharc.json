@@ -1,0 +1,7 @@
+{
+    "ui": "tdd",
+    "spec": [
+        "out/test/!(core|config)/**/*.test.js",
+        "out/test/core/xmlFormatter.test.js"
+    ]
+}

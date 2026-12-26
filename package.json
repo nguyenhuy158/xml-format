@@ -8,6 +8,12 @@
     },
     "publisher": "nguyenhuy158",
     "version": "1.0.11",
+    "files": [
+        "out/extension.js",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE.md"
+    ],
     "engines": {
         "vscode": "^1.102.0"
     },
@@ -125,22 +131,17 @@
         }
     },
     "scripts": {
-        "vscode:prepublish": "npm run build:prod",
-        "compile": "tsc -p ./ && npm run copy:fixtures",
-        "watch": "tsc -watch -p ./",
-        "copy:fixtures": "mkdir -p out/test/fixtures && cp -r src/test/fixtures/* out/test/fixtures/",
-        "build:prod": "node build.js",
+        "vscode:prepublish": "npm run build",
+        "build": "node build.js",
         "build:watch": "node build.js --watch",
+        "compile": "tsc -p ./ && node scripts/copy-fixtures.mjs",
+        "watch": "tsc -watch -p ./",
+        "lint": "eslint src --max-warnings 0",
         "pretest": "npm run compile && npm run lint",
-        "lint": "eslint src",
-        "test": "vscode-test --coverage --parallel --jobs 2",
-        "package": "vsce package",
-        "publish": "vsce publish",
-        "prepublish": "npm test",
-        "pub:patch": "npm test && npx vsce publish patch",
-        "pub:minor": "npm test && npx vsce publish minor",
-        "pub:major": "npm test && npx vsce publish major",
-        "git:tag": "git push origin --tags"
+        "test": "npm run test:unit && npm run test:integration",
+        "test:unit": "mocha",
+        "test:integration": "vscode-test",
+        "package": "vsce package --no-dependencies"
     },
     "devDependencies": {
         "@types/mocha": "^10.0.10",
@@ -148,14 +149,16 @@
         "@types/vscode": "^1.102.0",
         "@typescript-eslint/eslint-plugin": "^8.45.0",
         "@typescript-eslint/parser": "^8.45.0",
-        "@vscode/test-cli": "^0.0.11",
-        "@vscode/test-electron": "^2.5.2",
-        "esbuild": "^0.25.11",
+        "@vscode/test-cli": "^0.0.16",
+        "@vscode/test-electron": "^4.0.0",
+        "@vscode/vsce": "^4.1.1",
+        "esbuild": "^0.28.2",
         "eslint": "^9.36.0",
+        "mocha": "^11.8.2",
+        "ovsx": "^1.5.0",
         "typescript": "^5.9.3"
     },
     "dependencies": {
-        "fast-xml-parser": "^5.3.0",
-        "vsce": "^2.15.0"
+        "fast-xml-parser": "^5.12.2"
     }
 }

@@ -25,7 +25,7 @@ suite('Multi-line Self-Closing Tag Test Suite', () => {
         assert.ok(menuitemContent.includes('id='), 'Should have id attribute');
         assert.ok(menuitemContent.includes('name='), 'Should have name attribute');
 
-        assert.equal(result, fixture.expected)
+        assert.equal(result, fixture.expected);
     });
 
     test('Should sort attributes in formatted menuitem tag', () => {
@@ -48,7 +48,7 @@ suite('Multi-line Self-Closing Tag Test Suite', () => {
         assert.ok(menuitemContent.includes('sequence='), 'Should have sequence attribute');
         assert.ok(menuitemContent.includes('groups='), 'Should have groups attribute');
 
-        assert.equal(result, fixture.expected)
+        assert.equal(result, fixture.expected);
     });
 
     test('Should handle mixed single-line and multi-line self-closing tags', () => {
@@ -65,7 +65,7 @@ suite('Multi-line Self-Closing Tag Test Suite', () => {
         assert.ok(fieldMatches && fieldMatches.length > 0, 'field tags should be self-closing');
         assert.ok(menuitemMatch, 'menuitem tag should be self-closing');
 
-        assert.equal(result, fixture.expected)
+        assert.equal(result, fixture.expected);
     });
 
     test('Should preserve proper indentation for menuitem tag', () => {
@@ -87,6 +87,6 @@ suite('Multi-line Self-Closing Tag Test Suite', () => {
         // menuitem should be indented (inside odoo tag)
         assert.ok(indent > 0, 'menuitem should be indented');
 
-        assert.equal(result, fixture.expected)
+        assert.equal(result, fixture.expected);
     });
 });
