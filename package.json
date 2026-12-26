@@ -4,7 +4,7 @@
     "description": "Just using for format xml in Odoo",
     "repository": {
         "type": "git",
-        "url": "https://github.com/nguyenhuy158/xml-formater.git"
+        "url": "git+https://github.com/nguyenhuy158/xml-format.git"
     },
     "publisher": "nguyenhuy158",
     "version": "1.0.11",
@@ -18,7 +18,7 @@
         "vscode": "^1.102.0"
     },
     "categories": [
-        "Other"
+        "Formatters"
     ],
     "activationEvents": [
         "onLanguage:xml"
@@ -28,23 +28,13 @@
         "commands": [
             {
                 "command": "xml-formater.formatDocument",
-                "title": "xml-formater: Format Document"
-            },
-            {
-                "command": "xml-formater.testFormatter",
-                "title": "xml-formater: Test Formatter"
+                "title": "Format Document",
+                "category": "XML Formater"
             },
             {
                 "command": "xml-formater.showConfiguration",
-                "title": "xml-formater: Show Configuration"
-            },
-            {
-                "command": "xml-formater.debugOutput",
-                "title": "xml-formater: Debug Output Channel"
-            },
-            {
-                "command": "xml-formater.testFormatOnSave",
-                "title": "xml-formater: Test Format On Save"
+                "title": "Show Configuration",
+                "category": "XML Formater"
             }
         ],
         "configuration": {
@@ -97,11 +87,6 @@
                     "type": "boolean",
                     "default": false,
                     "description": "Automatically format XML files when saving"
-                },
-                "xml-formater.odooSpecific": {
-                    "type": "boolean",
-                    "default": true,
-                    "description": "Enable Odoo-specific XML formatting rules"
                 },
                 "xml-formater.closeTagOnNewLine": {
                     "type": "boolean",
@@ -160,5 +145,9 @@
     },
     "dependencies": {
         "fast-xml-parser": "^5.12.2"
-    }
+    },
+    "bugs": {
+        "url": "https://github.com/nguyenhuy158/xml-format/issues"
+    },
+    "homepage": "https://github.com/nguyenhuy158/xml-format#readme"
 }

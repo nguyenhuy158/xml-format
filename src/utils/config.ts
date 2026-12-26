@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
+import { EXTENSION_ID, RC_FILE_NAME } from '../constants';
 import { XmlFormatterOptions } from '../formatters/types';
 
 interface XmlFormatterRcConfig {
@@ -18,8 +19,6 @@ interface XmlFormatterRcConfig {
 }
 
 export class ConfigManager {
-    private static readonly EXTENSION_ID = 'xml-formater';
-    private static readonly RC_FILE_NAME = '.xmlformatterrc';
     private static rcConfigCache: Map<string, XmlFormatterRcConfig | null> = new Map();
 
     /**
@@ -33,7 +32,7 @@ export class ConfigManager {
 
         // Check each workspace folder for .xmlformatterrc
         for (const folder of workspaceFolders) {
-            const rcPath = path.join(folder.uri.fsPath, this.RC_FILE_NAME);
+            const rcPath = path.join(folder.uri.fsPath, RC_FILE_NAME);
             if (fs.existsSync(rcPath)) {
                 return rcPath;
             }
@@ -62,7 +61,7 @@ export class ConfigManager {
             this.rcConfigCache.set(rcPath, config);
             return config;
         } catch (error) {
-            console.error(`Failed to load ${this.RC_FILE_NAME}:`, error);
+            console.error(`Failed to load ${RC_FILE_NAME}:`, error);
             this.rcConfigCache.set(rcPath, null);
             return null;
         }
@@ -123,10 +122,10 @@ export class ConfigManager {
      */
     public static getFormatterOptions(): XmlFormatterOptions {
         // Load from VS Code settings (User + Workspace merged)
-        const config = vscode.workspace.getConfiguration(this.EXTENSION_ID);
+        const config = vscode.workspace.getConfiguration(EXTENSION_ID);
 
         const baseOptions: XmlFormatterOptions = {
-            indentSize: config.get<number>('indentSize', 2),
+            indentSize: config.get<number>('indentSize', 4),
             indentType: config.get<'spaces' | 'tabs'>('indentType', 'spaces'),
             maxLineLength: config.get<number>('maxLineLength', 120),
             preserveAttributes: config.get<boolean>('preserveAttributes', true),
@@ -152,41 +151,7 @@ export class ConfigManager {
      * Get format on save setting
      */
     public static getFormatOnSave(): boolean {
-        const config = vscode.workspace.getConfiguration(this.EXTENSION_ID);
+        const config = vscode.workspace.getConfiguration(EXTENSION_ID);
         return config.get<boolean>('formatOnSave', false);
-    }
-
-    /**
-     * Get Odoo-specific formatting setting
-     */
-    public static getOdooSpecific(): boolean {
-        const config = vscode.workspace.getConfiguration(this.EXTENSION_ID);
-        return config.get<boolean>('odooSpecific', true);
-    }
-
-    /**
-     * Update configuration value
-     */
-    public static async updateConfig(key: string, value: any, target?: vscode.ConfigurationTarget): Promise<void> {
-        const config = vscode.workspace.getConfiguration(this.EXTENSION_ID);
-        await config.update(key, value, target || vscode.ConfigurationTarget.Workspace);
-    }
-
-    /**
-     * Get all configuration as object
-     */
-    public static getAllConfig(): { [key: string]: any } {
-        const config = vscode.workspace.getConfiguration(this.EXTENSION_ID);
-        return {
-            indentSize: config.get('indentSize'),
-            indentType: config.get('indentType'),
-            maxLineLength: config.get('maxLineLength'),
-            preserveAttributes: config.get('preserveAttributes'),
-            formatAttributes: config.get('formatAttributes'),
-            sortAttributes: config.get('sortAttributes'),
-            selfClosingTags: config.get('selfClosingTags'),
-            formatOnSave: config.get('formatOnSave'),
-            odooSpecific: config.get('odooSpecific')
-        };
     }
 }
