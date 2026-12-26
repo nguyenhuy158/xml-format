@@ -1,6 +1,6 @@
 export const EXTENSION_ID = 'xml-formater';
 export const EXTENSION_FULL_ID = 'nguyenhuy158.xml-formater';
-export const OUTPUT_CHANNEL_NAME = 'XML Formater';
+export const OUTPUT_CHANNEL_NAME = 'XML Formatter';
 export const XML_LANGUAGE_ID = 'xml';
 export const XML_FILE_PATTERN = '**/*.xml';
 export const XML_FILE_EXTENSION = '.xml';

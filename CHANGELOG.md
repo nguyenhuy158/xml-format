@@ -1,36 +1,48 @@
-# Change Log
+# Changelog
 
-All notable changes to the "xml-formater" extension will be documented in this file.
+This file lists the changes that users can see. The format follows [Keep a Changelog](https://keepachangelog.com/), and versions follow [Semantic Versioning](https://semver.org/).
 
-Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
-
-## [Unreleased]
+## [1.1.0] - Unreleased
 
 ### Added
-- **Smart Validation**: Comprehensive XML validation before formatting
-  - Validates XML syntax using XMLValidator from fast-xml-parser
-  - Shows detailed error messages with line number and column
-  - Displays problematic line content (truncated to 20 chars)
-  - User-friendly warning popups in Vietnamese
-  - Prevents formatting when XML is invalid
-  - Checks if file content is actually XML before processing
-- **Highlight Error Range**: Visual error highlighting in editor
-  - **Red background highlight** on error lines
-  - **Red left border** for easy identification
-  - **Auto-scroll** to error location
-  - **Overview ruler marker** for quick navigation
-  - **Auto-clear** after configurable duration (default: 5s)
-  - **Smart clearing**: Auto-clears when editing or switching files
-  - New setting: `xml-formater.highlightErrorDuration` (1000-30000ms)
-- Unit tests for Smart Validation feature
-- Documentation: SMART-VALIDATION.md
-- Test files: test-smart-validation.js, test-validation-demo.xml
+
+- Format Document, `editor.formatOnSave` and `editor.defaultFormatter` work with this extension ([#2](https://github.com/nguyenhuy158/xml-format/issues/2)).
+- An icon.
+
+### Fixed
+
+- Formatting no longer drops attributes, removes `CDATA` or writes broken XML. This happened with `>` or double quotes inside a value, and with names such as `data-hotkey` ([#3](https://github.com/nguyenhuy158/xml-format/issues/3)).
+- Elements such as `<img></img>` and `<link>text</link>` are accepted.
+- `indentSize` and `indentType` are used for every file. Before, files with deep indentation always got 4 spaces.
+- With the default options, formatting a formatted file changes nothing.
+- The links to the repository are correct ([#1](https://github.com/nguyenhuy158/xml-format/issues/1)).
 
 ### Changed
-- Updated formatXmlDocument() to validate XML and highlight errors
-- Updated formatDocument command to show detailed validation errors with highlighting
-- Enhanced validateXml() to return detailed error information (line, column, content)
-- Added document change and editor change listeners to auto-clear highlights
+
+- All messages are in English.
+- The Output panel no longer opens when the extension starts or when a setting changes.
+- The package is smaller, and `fast-xml-parser` is updated to a version without known security problems.
+
+### Removed
+
+- The commands Test Formatter, Debug Output Channel and Test Format On Save.
+- The `odooSpecific` setting, which did nothing. The README also described `odooTagSpacing`, `odooSpacingTags` and `keepCDATA`, which did nothing in 1.0. `CDATA` is now always kept.
+
+### Deprecated
+
+- The `preserveAttributes` setting, which does nothing.
+
+## [1.0.0 to 1.0.11] - 2025-10-17 to 2025-10-20
+
+### Added
+
+- The XML is checked before formatting. An error shows its line and column, and the line is marked for a short time.
+- `closeTagOnNewLine`, `preserveComments`, `maximumBlankLines` and `highlightErrorDuration` settings.
+- Options from a `.xmlformatterrc` file.
+
+### Fixed
+
+- Comments keep their text and blank lines.
 
 ## [0.0.8] - 2025-10-17
 

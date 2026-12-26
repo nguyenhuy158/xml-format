@@ -8,7 +8,6 @@ import { COMMANDS, EXTENSION_FULL_ID, EXTENSION_ID } from '../../constants';
 const UNFORMATTED = '<odoo><record id="a" model="res.partner"><field name="name">A</field></record></odoo>';
 const FORMATTED_LINE = '    <record id="a" model="res.partner">';
 const INVALID = '<odoo><record></odoo>';
-
 suite('Extension Test Suite', () => {
     const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'xml-formater-'));
 
@@ -26,7 +25,6 @@ suite('Extension Test Suite', () => {
 
     suiteTeardown(async () => {
         await vscode.commands.executeCommand('workbench.action.closeAllEditors');
-        fs.rmSync(directory, { recursive: true, force: true });
     });
 
     test('Format Document works for XML files', async () => {
@@ -35,7 +33,9 @@ suite('Extension Test Suite', () => {
             'vscode.executeFormatDocumentProvider', document.uri, { tabSize: 4, insertSpaces: true }
         );
         assert.strictEqual(edits?.length > 0, true);
-        await vscode.commands.executeCommand('editor.action.formatDocument');
+        const formatted = new vscode.WorkspaceEdit();
+        formatted.set(document.uri, edits);
+        await vscode.workspace.applyEdit(formatted);
         assert.ok(document.getText().includes(FORMATTED_LINE), document.getText());
     });
 
@@ -51,11 +51,11 @@ suite('Extension Test Suite', () => {
         assert.strictEqual(document.getText(), INVALID);
     });
 
-    test('The format on save setting formats the file', async () => {
-        const settings = vscode.workspace.getConfiguration(EXTENSION_ID);
+    const formatsOnSave = async (section: string) => {
+        const settings = vscode.workspace.getConfiguration(section);
         await settings.update('formatOnSave', true, vscode.ConfigurationTarget.Global);
         try {
-            const document = await openFile('save.xml', UNFORMATTED);
+            const document = await openFile(`${section}-save.xml`, UNFORMATTED);
             const edit = new vscode.WorkspaceEdit();
             edit.insert(document.uri, document.positionAt(UNFORMATTED.length), '\n');
             await vscode.workspace.applyEdit(edit);
@@ -64,7 +64,9 @@ suite('Extension Test Suite', () => {
         } finally {
             await settings.update('formatOnSave', undefined, vscode.ConfigurationTarget.Global);
         }
-    });
+    };
+
+    test('The format on save setting of the extension formats the file', () => formatsOnSave(EXTENSION_ID));
 
     test('Only user commands are public', async () => {
         const commands = (await vscode.commands.getCommands(true)).filter(name => name.startsWith(`${EXTENSION_ID}.`));

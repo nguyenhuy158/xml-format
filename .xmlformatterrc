@@ -10,17 +10,5 @@
     "selfClosingTags": true,
     "maxLineLength": 80,
     "closeTagOnNewLine": true,
-    "maximumBlankLines": 1,
-    "odooTagSpacing": true,
-    "odooSpacingTags": [
-        "record",
-        "menuitem",
-        "template",
-        "function",
-        "delete",
-        "report"
-    ],
-    "keepCDATA": true,
-    "formatOnSave": false,
-    "highlightErrorDuration": 5000
+    "maximumBlankLines": 1
 }
