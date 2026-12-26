@@ -1,18 +1,32 @@
 {
     "name": "xml-formater",
-    "displayName": "xml-formater",
-    "description": "Just using for format xml in Odoo",
+    "displayName": "Odoo XML Formatter",
+    "description": "Format XML files for Odoo and other projects. Works with Format Document and format on save.",
+    "license": "MIT",
+    "icon": "images/icon.png",
+    "keywords": [
+        "xml",
+        "odoo",
+        "formatter",
+        "format",
+        "qweb"
+    ],
+    "galleryBanner": {
+        "color": "#4b2f48",
+        "theme": "dark"
+    },
     "repository": {
         "type": "git",
         "url": "git+https://github.com/nguyenhuy158/xml-format.git"
     },
     "publisher": "nguyenhuy158",
-    "version": "1.0.11",
+    "version": "1.1.0",
     "files": [
         "out/extension.js",
         "README.md",
         "CHANGELOG.md",
-        "LICENSE.md"
+        "LICENSE.md",
+        "images/icon.png"
     ],
     "engines": {
         "vscode": "^1.102.0"
@@ -29,16 +43,16 @@
             {
                 "command": "xml-formater.formatDocument",
                 "title": "Format Document",
-                "category": "XML Formater"
+                "category": "XML Formatter"
             },
             {
                 "command": "xml-formater.showConfiguration",
                 "title": "Show Configuration",
-                "category": "XML Formater"
+                "category": "XML Formatter"
             }
         ],
         "configuration": {
-            "title": "XML Formater",
+            "title": "XML Formatter",
             "properties": {
                 "xml-formater.indentSize": {
                     "type": "number",
@@ -66,12 +80,13 @@
                 "xml-formater.preserveAttributes": {
                     "type": "boolean",
                     "default": true,
-                    "description": "Preserve attribute order and formatting"
+                    "description": "Preserve attribute order and formatting",
+                    "deprecationMessage": "This setting has no effect and will be removed in the next major version."
                 },
                 "xml-formater.formatAttributes": {
                     "type": "boolean",
                     "default": false,
-                    "description": "Format attributes on separate lines when they are many"
+                    "description": "Put each attribute on its own line when a line is longer than maxLineLength"
                 },
                 "xml-formater.sortAttributes": {
                     "type": "boolean",
@@ -103,7 +118,7 @@
                     "default": 0,
                     "minimum": 0,
                     "maximum": 5,
-                    "description": "Maximum number of consecutive blank lines allowed"
+                    "description": "Number of blank lines to keep between elements"
                 },
                 "xml-formater.highlightErrorDuration": {
                     "type": "number",

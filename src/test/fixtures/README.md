@@ -55,4 +55,4 @@ test('My test', () => {
 - ✅ Easy to debug: Clear separation of test data and test logic
 - ✅ Reusable: Same fixtures can be used in multiple tests
 
-See [FIXTURE-GUIDE.md](../../../FIXTURE-GUIDE.md) for detailed usage guide.
+See [AGENTS.md](../../../AGENTS.md) for the test rules.

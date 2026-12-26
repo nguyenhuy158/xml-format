@@ -1,0 +1,31 @@
+name: Bug report
+description: The formatter gives a wrong result or an error
+labels: [bug]
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: XML before formatting
+      description: Use the smallest file that shows the problem. Remove private data.
+      render: xml
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What you got, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: Run "XML Formatter - Show Configuration" and paste the result.
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      placeholder: Extension 1.1.0, VS Code 1.151, Windows 11
+    validations:
+      required: true
