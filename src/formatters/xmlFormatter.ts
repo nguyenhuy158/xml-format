@@ -661,7 +661,7 @@ export class XmlFormatter {
                 // Build detailed error message
                 let detailedError = errorMessage;
                 if (columnNumber !== undefined) {
-                    detailedError += ` (cột ${columnNumber})`;
+                    detailedError += ` (column ${columnNumber})`;
                 }
 
                 return {
